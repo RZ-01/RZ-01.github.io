@@ -5,21 +5,52 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Jinrui Zhang — CMU MSCV, computer vision and graphics.">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   <title>Jinrui Zhang</title>
   <link rel="icon" href="images/favicon/favicon.ico">
   <link rel="stylesheet" href="assets/fontawesome-free-7.2.0-web/css/all.min.css">
-    <link rel="stylesheet" href="stylesheet.css">
-    <link rel="stylesheet" href="./glass-dist/glass-ui.css">
+  <link rel="stylesheet" href="stylesheet.css">
+  <link rel="stylesheet" href="./glass-dist/glass-ui.css">
 </head>
 
 <body>
-  <header class="site-header"><nav class="nav wrap" aria-label="Main navigation"><div class="nav-links"><a href="#about">About</a><a href="#news">News</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#honors">Honors</a></div></nav></header>
-    <main id="top">
-          <section class="profile wrap" aria-label="Profile"><img class="portrait" src="images/Self-image.jpg" alt="Jinrui Zhang"><div class="profile-copy"><h1>Jinrui Zhang</h1><p class="profile-role">Carnegie Mellon University · MSCV</p><p class="profile-field">Computer vision &amp; graphics</p><div class="social-links"><a class="cv-link" href="data/CV_Jinrui_Zhang.pdf">CV <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="icon-link" href="https://github.com/RZ-01" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a><a class="icon-link" href="mailto:sg151921942@gmail.com" aria-label="Email" title="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a></div></div></section>
-              <section class="section wrap about" id="about" aria-labelledby="about-title"><div class="section-heading"><h2 id="about-title">About</h2></div><p>My research interests are in computer vision and computer graphics. I am currently studying 4D Gaussian representations.</p></section>
-                  <section class="section wrap news" id="news" aria-labelledby="news-title">
+  <a class="skip-link" href="#top">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#news">News</a>
+        <a href="#publications">Publications</a>
+        <a href="#projects">Projects</a>
+        <a href="#honors">Honors</a>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="fa-solid fa-moon" aria-hidden="true"></i><i class="fa-solid fa-sun" aria-hidden="true"></i></button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="profile wrap" aria-label="Profile">
+      <img class="portrait" src="images/Self-image.jpg" alt="Jinrui Zhang">
+      <div class="profile-copy">
+        <h1>Jinrui Zhang</h1>
+        <p class="profile-role">Carnegie Mellon University · MSCV</p>
+        <p class="profile-field">Computer vision &amp; graphics</p>
+        <div class="social-links">
+          <a class="cv-link" href="data/CV_Jinrui_Zhang.pdf">CV <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          <a class="icon-link" href="https://github.com/RZ-01" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+          <a class="icon-link" href="mailto:sg151921942@gmail.com" aria-label="Email" title="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap about" id="about" aria-labelledby="about-title">
+      <div class="section-heading"><h2 id="about-title">About</h2></div>
+      <p>My research interests are in computer vision and computer graphics. I am currently studying 4D Gaussian representations.</p>
+    </section>
+
+    <section class="section wrap news" id="news" aria-labelledby="news-title">
       <div class="section-heading">
-        <p class="section-index">01 / UPDATES</p>
         <h2 id="news-title">News</h2>
       </div>
       <div class="news-row"><span class="date">ICLR 2027</span>
@@ -27,11 +58,10 @@
           2027.</p>
       </div>
     </section>
+
     <section class="section wrap" id="publications" aria-labelledby="publications-title">
       <div class="section-heading">
-        <p class="section-index">02 / RESEARCH</p>
         <h2 id="publications-title">Selected Publications</h2>
-        <p>Selected work in visual and geometric learning.</p>
       </div>
       <article class="publication">
         <a class="media paper-media" href="https://arxiv.org/html/2609.36277v1"><img
@@ -47,9 +77,9 @@
         </div>
       </article>
     </section>
+
     <section class="section wrap" id="projects" aria-labelledby="projects-title">
       <div class="section-heading">
-        <p class="section-index">03 / SELECTED WORK</p>
         <h2 id="projects-title">Projects</h2>
       </div>
       <div class="project-grid">
@@ -82,9 +112,9 @@
         </article>
       </div>
     </section>
+
     <section class="section wrap honors" id="honors" aria-labelledby="honors-title">
       <div class="section-heading">
-        <p class="section-index">04 / RECOGNITION</p>
         <h2 id="honors-title">Honors</h2>
       </div>
       <ul class="honors-list">
@@ -95,6 +125,17 @@
       </ul>
     </section>
   </main>
-  <footer>© Jinrui Zhang</footer>
-<script type="module" src="./glass-dist/glass-ui.js"></script></body>
-</html>>
+
+  <footer class="site-footer wrap">© Jinrui Zhang</footer>
+  <script>
+    document.querySelector(".theme-toggle").addEventListener("click", function () {
+      var root = document.documentElement;
+      var dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      root.dataset.theme = dark ? "light" : "dark";
+      try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+    });
+  </script>
+  <script type="module" src="./glass-dist/glass-ui.js"></script>
+</body>
+
+</html>
